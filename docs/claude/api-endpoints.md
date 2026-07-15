@@ -2,6 +2,15 @@
 
 Base URL: `/api`
 
+## Security model
+
+- **JWT stateless** via LexikJWTAuthenticationBundle (TTL 86400s).
+- Login: `POST /api/login_check` with `{ "email", "password" }`.
+- Roles: `ROLE_USER` (default on self-registration), `ROLE_ADMIN`.
+- All `/api/*` routes require `IS_AUTHENTICATED_FULLY` unless listed as Public below.
+- `/api/doc` must stay public — JWT doesn't work in browsers for Swagger UI.
+- Registration vs admin creation: separate flows, both through `CreateUserCommand` with factories `forSelfRegistration`, `forAdminCreation`.
+
 ## Public
 
 | Method | Path | Description |
